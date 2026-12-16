@@ -201,15 +201,15 @@
       <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset>
         <legend>Vai levar acompanhante?</legend>
-        <p class="hint">Pode trazer seu companheiro ou companheira (esposa, marido, namorado ou namorada) e seus filhos. 💛</p>
+        <p class="hint">Pode trazer seu companheiro ou companheira. 💛</p>
         <div class="toggle">
           <input type="radio" id="ac-nao" name="acompanhante" value="nao" checked><label for="ac-nao">Não, vou solo</label>
           <input type="radio" id="ac-sim" name="acompanhante" value="sim"><label for="ac-sim">Sim, vou levar</label>
         </div>
         <div id="acomp" class="acomp" hidden>
-          <p>Nome de cada acompanhante (companheiro(a) e filhos)</p>
+          <p>Nome do(a) companheiro(a)</p>
           <div id="acomp-lista"></div>
-          <button type="button" class="add" id="acomp-add">+ Adicionar outro acompanhante</button>
+          <button type="button" class="add" id="acomp-add" hidden>+ Adicionar outro acompanhante</button>
         </div>
       </fieldset>
       <button class="btn primary big" type="submit" id="enviar"><span>Confirmar presença</span></button>

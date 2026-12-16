@@ -174,7 +174,7 @@ function addAcomp(focar = true) {
   const n = acompLista.children.length + 1;
   const row = document.createElement("div");
   row.className = "acomp-row";
-  row.innerHTML = `<input name="acomp" maxlength="80" placeholder="Nome do acompanhante ${n}" aria-label="Nome do acompanhante ${n}" autocomplete="off"><button type="button" aria-label="Remover">×</button>`;
+  row.innerHTML = `<input name="acomp" maxlength="80" placeholder="Nome do(a) companheiro(a)" aria-label="Nome do(a) companheiro(a)" autocomplete="off"><button type="button" aria-label="Remover">×</button>`;
   row.querySelector("button").onclick = () => {
     row.remove();
     if (!acompLista.children.length) { $("#ac-nao").checked = true; acomp.hidden = true; }
@@ -200,7 +200,7 @@ form.addEventListener("submit", async (e) => {
   const vaiLevar = fd.get("acompanhante") === "sim";
   const acompanhantes = vaiLevar ? fd.getAll("acomp").map((x) => String(x).trim()).filter(Boolean) : [];
   if (vaiLevar && !acompanhantes.length)
-    return erro("Digite o nome de quem vai com você", acompLista.querySelector("input"));
+    return erro("Digite o nome do(a) seu(sua) companheiro(a)", acompLista.querySelector("input"));
   btn.disabled = true;
   msg.className = "msg"; msg.textContent = "Enviando... ⏳";
   try {
