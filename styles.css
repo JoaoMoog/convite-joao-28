@@ -148,6 +148,7 @@ section{padding:64px 0}
 .form input[name=nome]:focus{border-color:var(--lime);box-shadow:0 0 0 4px #c6ff3d22}
 .hp{position:absolute;left:-9999px}
 fieldset{border:0}
+.hint{margin:-2px 22px 12px;color:#c9d5ef;font-size:15px;line-height:1.45}
 .toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 22px}
 .toggle input{position:absolute;opacity:0}
 .toggle label{padding:16px;text-align:center;border:1px solid #2a3355;border-radius:12px;cursor:pointer;font-weight:600;transition:.2s;background:#070b16}
