@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JOÃO v28.0 — Churrasco, futebol e cerveja</title>
+<meta name="claude:search" content="Landing page animada de convite de aniversário com tema de tecnologia e IA. Um robozinho anda por um campo de futebol com cerveja na mão, ao lado de uma churrasqueira. Tem contagem regressiva, mapa do local, botões para salvar na agenda e formulário de confirmação de presença.">
+<meta name="description" content="Convite: aniversário de 28 anos do João. Sábado, 30/01/2027, 13h. Confirme sua presença!">
+<meta property="og:title" content="JOÃO v28.0 — você foi convidado 🍺⚽🔥">
+<meta property="og:description" content="Sábado, 30/01/2027 • 13h • Clube dos Bombeiros, Barra da Tijuca. Confirme até 31/12.">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍺</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+  <span class="path">~/festas/joao-v28 <b>main</b></span>
+  <a class="topcta" href="#rsvp">confirmar_presença()</a>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <p class="kicker mono"><span class="blink">●</span> NOVA VERSÃO DISPONÍVEL</p>
+    <h1 class="title">
+      <span class="glitch" data-text="JOÃO">JOÃO</span>
+      <span class="ver">v<span id="ver">28</span>.0</span>
+    </h1>
+    <p class="lead">Consultei a inteligência artificial e ela recomendou: <b class="hl">churrasco com os amigos</b>.</p>
+
+    <div class="term" aria-label="terminal">
+      <div class="term-bar"><span></span><span></span><span></span><em>agent.log</em></div>
+      <pre id="typed" class="mono"></pre>
+    </div>
+
+    <div class="countdown" id="countdown" aria-label="contagem regressiva">
+      <div><b id="cd-d">--</b><small>dias</small></div>
+      <div><b id="cd-h">--</b><small>horas</small></div>
+      <div><b id="cd-m">--</b><small>min</small></div>
+      <div><b id="cd-s">--</b><small>seg</small></div>
+    </div>
+
+    <div class="ctas">
+      <a href="#rsvp" class="btn primary">🍺 Confirmar presença</a>
+      <a href="#local" class="btn ghost">📍 Onde & quando</a>
+    </div>
+  </section>
+
+  <!-- CENA ANIMADA: campo + robô -->
+  <section class="scene" aria-hidden="true">
+    <div class="sky-stars"></div>
+    <div class="grill">
+      <div class="smoke s1"></div><div class="smoke s2"></div><div class="smoke s3"></div>
+      <svg viewBox="0 0 120 110" class="grill-svg">
+        <rect x="18" y="40" width="84" height="10" rx="3" fill="#2b2f3a"/>
+        <path d="M14 50 h92 a46 28 0 0 1 -92 0z" fill="#1c2030" stroke="#ff7a1a" stroke-width="2"/>
+        <g class="meat">
+          <rect x="28" y="30" width="22" height="10" rx="5" fill="#b34a2a"/>
+          <rect x="54" y="28" width="16" height="12" rx="5" fill="#8e3a22"/>
+          <rect x="74" y="31" width="20" height="9" rx="4" fill="#c25a30"/>
+        </g>
+        <rect x="56" y="76" width="8" height="30" fill="#2b2f3a"/>
+        <rect x="30" y="102" width="60" height="5" rx="2" fill="#2b2f3a"/>
+        <g class="flames">
+          <path d="M34 40 q4 -12 8 0z" fill="#ffb23f"/><path d="M60 40 q4 -14 8 0z" fill="#ff7a1a"/><path d="M84 40 q4 -10 8 0z" fill="#ffb23f"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="goal">
+      <svg viewBox="0 0 120 80"><path d="M6 78 V6 H114 V78" fill="none" stroke="#e9f1ff" stroke-width="5"/><g stroke="#e9f1ff33" stroke-width="1"><path d="M12 6v72M24 6v72M36 6v72M48 6v72M60 6v72M72 6v72M84 6v72M96 6v72M108 6v72M6 18h108M6 30h108M6 42h108M6 54h108M6 66h108"/></g></svg>
+    </div>
+
+    <div class="walker">
+      <div class="ball">⚽</div>
+      <svg class="robot" viewBox="0 0 120 170">
+        <!-- antena -->
+        <line x1="60" y1="8" x2="60" y2="24" stroke="#9fb3d9" stroke-width="3"/>
+        <circle class="antenna" cx="60" cy="7" r="6" fill="#c6ff3d"/>
+        <!-- cabeça -->
+        <rect x="26" y="22" width="68" height="50" rx="16" fill="#e9f1ff"/>
+        <rect x="34" y="32" width="52" height="30" rx="10" fill="#0b1020"/>
+        <g class="eyes">
+          <rect x="44" y="40" width="10" height="13" rx="5" fill="#c6ff3d"/>
+          <rect x="66" y="40" width="10" height="13" rx="5" fill="#c6ff3d"/>
+        </g>
+        <path d="M52 57 q8 5 16 0" stroke="#c6ff3d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- corpo / camisa -->
+        <rect x="32" y="76" width="56" height="46" rx="12" fill="#c6ff3d"/>
+        <text x="60" y="108" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="20" font-weight="900" fill="#0b1020">28</text>
+        <!-- braço com cerveja -->
+        <g class="arm-beer">
+          <rect x="86" y="80" width="10" height="30" rx="5" fill="#e9f1ff"/>
+          <g transform="translate(88 98)">
+            <rect x="0" y="0" width="20" height="26" rx="3" fill="#ffb23f"/>
+            <rect x="0" y="-6" width="20" height="8" rx="4" fill="#fff"/>
+            <path d="M20 6 h5 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-5" fill="none" stroke="#ffb23f" stroke-width="3"/>
+            <circle class="bubble" cx="7" cy="18" r="1.6" fill="#fff8"/><circle class="bubble b2" cx="13" cy="20" r="1.2" fill="#fff8"/>
+          </g>
+        </g>
+        <rect class="arm-l" x="24" y="80" width="10" height="34" rx="5" fill="#e9f1ff"/>
+        <!-- pernas -->
+        <g class="leg leg-l"><rect x="40" y="118" width="13" height="36" rx="6" fill="#9fb3d9"/><rect x="36" y="148" width="22" height="10" rx="5" fill="#0b1020"/></g>
+        <g class="leg leg-r"><rect x="67" y="118" width="13" height="36" rx="6" fill="#9fb3d9"/><rect x="63" y="148" width="22" height="10" rx="5" fill="#0b1020"/></g>
+      </svg>
+      <div class="speech mono" id="speech">bora pro churras?</div>
+    </div>
+
+    <div class="field">
+      <div class="midline"></div><div class="circle"></div>
+    </div>
+  </section>
+
+  <!-- PATCH NOTES -->
+  <section class="notes">
+    <h2 class="sec-title"><span class="mono">$ cat</span> CHANGELOG.md</h2>
+    <div class="cards">
+      <article class="card c-fire">
+        <div class="emoji">🔥</div>
+        <h3>Churrasco</h3>
+        <ul class="mono">
+          <li><i>feat:</i> buffet de churrasco completo</li>
+          <li><i>perf:</i> carne saindo direto da brasa</li>
+          <li><i>fix:</i> ninguém sai com fome</li>
+        </ul>
+      </article>
+      <article class="card c-ball">
+        <div class="emoji">⚽</div>
+        <h3>Futebol</h3>
+        <ul class="mono">
+          <li><i>feat:</i> campo liberado</li>
+          <li><i>chore:</i> traga chuteira (ou não)</li>
+          <li><i>known issue:</i> o aniversariante vai querer ser o craque</li>
+        </ul>
+      </article>
+      <article class="card c-beer">
+        <div class="emoji">🍺</div>
+        <h3>Cerveja</h3>
+        <ul class="mono">
+          <li><i>feat:</i> cerveja pra caramba</li>
+          <li><i>infra:</i> sempre gelada (SLA 99,9%)</li>
+          <li><i>fix:</i> copo vazio não é mais suportado</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- LOCAL -->
+  <section class="where" id="local">
+    <h2 class="sec-title"><span class="mono">$ deploy</span> --quando --onde</h2>
+    <div class="where-grid">
+      <div class="info">
+        <div class="row"><span class="ico">📅</span><div><small class="mono">DATA</small><b id="ev-data"></b></div></div>
+        <div class="row"><span class="ico">⏰</span><div><small class="mono">HORÁRIO</small><b id="ev-hora"></b></div></div>
+        <div class="row"><span class="ico">📍</span><div><small class="mono">LOCAL</small><b id="ev-local"></b><span id="ev-end"></span></div></div>
+        <div class="cal">
+          <a class="btn primary" id="btn-ics" href="/aniversario.ics">📲 Salvar na agenda (iPhone / Mac)</a>
+          <a class="btn ghost" id="btn-gcal" target="_blank" rel="noopener">📆 Google Agenda</a>
+        </div>
+        <div class="nav-links">
+          <a id="lnk-gmaps" target="_blank" rel="noopener">Google Maps</a>
+          <a id="lnk-waze" target="_blank" rel="noopener">Waze</a>
+          <a id="lnk-apple" target="_blank" rel="noopener">Apple Maps</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe id="map" title="Mapa do local" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-pin mono">📍 Clube dos Bombeiros</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp" id="rsvp">
+    <h2 class="sec-title"><span class="mono">$ git commit</span> -m "eu vou"</h2>
+    <p class="deadline">⏳ Confirme até <b id="ev-prazo"></b> — o buffet precisa do número exato de convidados.</p>
+    <form id="form" class="term form" autocomplete="on" novalidate>
+      <div class="term-bar"><span></span><span></span><span></span><em>presenca.sh</em></div>
+      <label class="mono" for="nome">&gt; seu nome:</label>
+      <input id="nome" name="nome" required minlength="2" maxlength="80" placeholder="ex: Maria Silva" autocomplete="name">
+      <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <fieldset>
+        <legend class="mono">&gt; vai levar acompanhante?</legend>
+        <div class="toggle">
+          <input type="radio" id="ac-nao" name="acompanhante" value="nao" checked><label for="ac-nao">Não, vou solo</label>
+          <input type="radio" id="ac-sim" name="acompanhante" value="sim"><label for="ac-sim">Sim, +1</label>
+        </div>
+      </fieldset>
+      <button class="btn primary big" type="submit" id="enviar"><span>git push --presença</span></button>
+      <p class="msg mono" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="mono">build #28 • feito com IA, carvão e cevada • <a href="#rsvp">confirmar</a></footer>
+<div id="confetti" aria-hidden="true"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

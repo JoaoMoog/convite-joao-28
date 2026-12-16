@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Lista de presença — admin</title>
+<style>
+body{background:#07090f;color:#e9f1ff;font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px}
+h1{font-size:24px;margin-bottom:16px}input,button{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #2a3355;background:#0d1220;color:inherit}
+button{background:#c6ff3d;color:#07090f;font-weight:700;border:0;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stats div{background:#0d1220;border:1px solid #1d2540;border-radius:14px;padding:16px;text-align:center}
+.stats b{display:block;font-size:36px;color:#c6ff3d}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #1d2540;text-align:left}
+th{color:#8a97b3;font-weight:500;font-size:13px}.err{color:#ff6b6b}
+</style></head><body>
+<h1>🍺 Lista de presença — João v28</h1>
+<form id="f"><input id="s" type="password" placeholder="senha" autocomplete="current-password"> <button>Entrar</button> <button type="button" id="csv" hidden>Baixar CSV</button></form>
+<p id="e" class="err"></p>
+<div id="out"></div>
+<script>
+let dados;
+const fmt = (d) => new Date(d).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+async function carregar(senha) {
+  const r = await fetch("/api/lista", { headers: { "x-senha": senha } });
+  const j = await r.json();
+  if (!r.ok) { document.getElementById("e").textContent = j.erro; return; }
+  sessionStorage.setItem("senha", senha); dados = j; document.getElementById("e").textContent = "";
+  document.getElementById("csv").hidden = false;
+  document.getElementById("out").innerHTML = `
+    <div class="stats"><div><b>${j.confirmados}</b>confirmados</div><div><b>${j.acompanhantes}</b>acompanhantes</div><div><b>${j.totalPessoas}</b>pessoas no total</div></div>
+    <table><tr><th>#</th><th>Nome</th><th>Acompanhante</th><th>Confirmou em</th></tr>
+    ${j.lista.map((x, i) => `<tr><td>${i + 1}</td><td>${x.nome.replace(/</g, "&lt;")}</td><td>${x.acompanhante ? "Sim (+1)" : "Não"}</td><td>${fmt(x.em)}</td></tr>`).join("")}</table>`;
+}
+document.getElementById("f").onsubmit = (e) => { e.preventDefault(); carregar(document.getElementById("s").value); };
+document.getElementById("csv").onclick = () => {
+  const rows = [["Nome", "Acompanhante", "Confirmou em"], ...dados.lista.map((x) => [x.nome, x.acompanhante ? "Sim" : "Não", fmt(x.em)])];
+  const csv = "﻿" + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "lista-presenca.csv"; a.click();
+};
+if (sessionStorage.getItem("senha")) carregar(sessionStorage.getItem("senha"));
+</script></body></html>

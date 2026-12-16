@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/aniversario.ics", "destination": "/api/agenda" }]
+}

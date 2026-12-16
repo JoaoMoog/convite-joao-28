@@ -1,0 +1,7 @@
+# Convite JOÃO v28.0
+
+Landing page do aniversário de 28 anos. Deploy automático na Vercel a cada push em `main` (GitHub Actions).
+
+- **Dados do evento** (data, hora, endereço, prazo): edite só `evento.js`.
+- **Confirmações**: salvas no Vercel Blob (privado). Veja em `/admin.html` com a senha `ADMIN_SENHA`.
+- **Agenda**: `/aniversario.ics` (iPhone/Mac/Outlook) + link do Google Agenda.

@@ -1,0 +1,57 @@
+name: Deploy na Vercel
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      PROJETO: convite-joao-28
+    steps:
+      - name: Conferir segredos
+        id: chk
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::warning::Adicione o segredo VERCEL_TOKEN em Settings > Secrets and variables > Actions"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.chk.outputs.ok == 'true'
+        with:
+          node-version: 22
+      - run: npm i -g vercel@69.2.0
+        if: steps.chk.outputs.ok == 'true'
+      - name: Criar/vincular projeto
+        if: steps.chk.outputs.ok == 'true'
+        run: |
+          vercel project add "$PROJETO" --token "$VERCEL_TOKEN" || true
+          vercel link --yes --project "$PROJETO" --token "$VERCEL_TOKEN"
+      - name: Criar armazenamento Blob (só na primeira vez)
+        if: steps.chk.outputs.ok == 'true'
+        run: |
+          if ! vercel env ls --token "$VERCEL_TOKEN" | grep -q BLOB_READ_WRITE_TOKEN; then
+            vercel blob create-store convite-joao-rsvps --access private --yes --token "$VERCEL_TOKEN"
+          fi
+      - name: Senha do admin
+        if: steps.chk.outputs.ok == 'true'
+        env:
+          ADMIN_SENHA: ${{ secrets.ADMIN_SENHA }}
+        run: |
+          if [ -z "$ADMIN_SENHA" ]; then echo "::warning::Segredo ADMIN_SENHA ausente"; exit 0; fi
+          vercel env rm ADMIN_SENHA production --yes --token "$VERCEL_TOKEN" || true
+          printf '%s' "$ADMIN_SENHA" | vercel env add ADMIN_SENHA production --token "$VERCEL_TOKEN"
+      - name: Deploy em produção
+        if: steps.chk.outputs.ok == 'true'
+        run: |
+          URL=$(vercel deploy --prod --yes --token "$VERCEL_TOKEN")
+          echo "Publicado: $URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          vercel project inspect "$PROJETO" --token "$VERCEL_TOKEN" | tee -a "$GITHUB_STEP_SUMMARY" || true
