@@ -129,7 +129,7 @@ let meuNome = "";
 try { meuNome = localStorage.getItem("moog-nome") || ""; } catch {}
 async function salvarIngresso(btn) {
   const original = btn.textContent;
-  btn.disabled = true; btn.textContent = "Gerando ingresso... ⏳";
+  btn.disabled = true; btn.textContent = "Gerando convite... ⏳";
   try {
     const img = await new Promise((ok, falha) => {
       const i = new Image();
@@ -148,9 +148,9 @@ async function salvarIngresso(btn) {
     g.fillStyle = "#e9f1ff"; g.textAlign = "center";
     g.fillText(nome, 540, 1130);
     const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.92));
-    const file = new File([blob], "ingresso-moog-28.jpg", { type: "image/jpeg" });
+    const file = new File([blob], "convite-moog-28.jpg", { type: "image/jpeg" });
     if (navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "Ingresso MOOG v28.0" }); return; }
+      try { await navigator.share({ files: [file], title: "Convite MOOG v28.0" }); return; }
       catch (e) { if (e.name === "AbortError") return; }
     }
     const a = document.createElement("a");
