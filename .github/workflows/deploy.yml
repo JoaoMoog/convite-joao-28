@@ -55,3 +55,14 @@ jobs:
           URL=$(vercel deploy --prod --yes --token "$VERCEL_TOKEN")
           echo "Publicado: $URL" | tee -a "$GITHUB_STEP_SUMMARY"
           vercel project inspect "$PROJETO" --token "$VERCEL_TOKEN" | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - name: Teste rápido do site no ar
+        if: steps.chk.outputs.ok == 'true'
+        run: |
+          sleep 5
+          B=https://$PROJETO.vercel.app
+          for p in / /admin.html /evento.js /aniversario.ics; do
+            echo "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' $B$p) $p" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          echo "$(curl -s -o /dev/null -w '%{http_code}' $B/api/rsvp) GET /api/rsvp (esperado 405)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$(curl -s -w ' %{http_code}' -H 'x-senha: errada' $B/api/lista) /api/lista senha errada (esperado 401)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$(curl -s -w ' %{http_code}' -X POST -H 'content-type: application/json' -d '{"nome":"x","site":"bot"}' $B/api/rsvp) honeypot (esperado 200)" | tee -a "$GITHUB_STEP_SUMMARY"
