@@ -124,6 +124,48 @@ function confete() {
   }
 }
 
+/* ---------- ingresso para a galeria ---------- */
+let meuNome = "";
+try { meuNome = localStorage.getItem("moog-nome") || ""; } catch {}
+async function salvarIngresso(btn) {
+  const original = btn.textContent;
+  btn.disabled = true; btn.textContent = "Gerando ingresso... ⏳";
+  try {
+    const img = await new Promise((ok, falha) => {
+      const i = new Image();
+      i.onload = () => ok(i);
+      i.onerror = falha;
+      i.src = "/ingresso.jpg";
+    });
+    await Promise.race([document.fonts.load('700 64px "Unbounded"').catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
+    const c = document.createElement("canvas");
+    c.width = 1080; c.height = 1920;
+    const g = c.getContext("2d");
+    g.drawImage(img, 0, 0, 1080, 1920);
+    const nome = meuNome || "Convidado especial";
+    let size = 66;
+    do { g.font = `700 ${size}px Unbounded, "Space Grotesk", sans-serif`; size -= 2; } while (g.measureText(nome).width > 860 && size > 28);
+    g.fillStyle = "#e9f1ff"; g.textAlign = "center";
+    g.fillText(nome, 540, 1130);
+    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.92));
+    const file = new File([blob], "ingresso-moog-28.jpg", { type: "image/jpeg" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: "Ingresso MOOG v28.0" }); return; }
+      catch (e) { if (e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (e) {
+    console.error(e);
+    window.open("/ingresso.jpg", "_blank");
+  } finally {
+    btn.disabled = false; btn.textContent = original;
+  }
+}
+document.querySelectorAll(".js-ingresso").forEach((b) => b.addEventListener("click", () => salvarIngresso(b)));
+
 /* ---------- RSVP ---------- */
 const form = $("#form"), msg = $("#msg"), btn = $("#enviar");
 const acomp = $("#acomp"), acompLista = $("#acomp-lista");
@@ -176,6 +218,9 @@ form.addEventListener("submit", async (e) => {
       ? `✅ Resposta atualizada, ${primeiro}${extra}!`
       : `✅ Presença confirmada! Te vejo lá, ${primeiro}${extra} 🍻`;
     $("#speech").textContent = `valeu, ${primeiro}! 🍻`;
+    meuNome = nome;
+    try { localStorage.setItem("moog-nome", nome); } catch {}
+    $("#ingresso-pos").hidden = false;
     confete();
     form.reset();
     acompLista.innerHTML = ""; acomp.hidden = true;
