@@ -189,7 +189,12 @@
         <legend class="mono">&gt; vai levar acompanhante?</legend>
         <div class="toggle">
           <input type="radio" id="ac-nao" name="acompanhante" value="nao" checked><label for="ac-nao">Não, vou solo</label>
-          <input type="radio" id="ac-sim" name="acompanhante" value="sim"><label for="ac-sim">Sim, +1</label>
+          <input type="radio" id="ac-sim" name="acompanhante" value="sim"><label for="ac-sim">Sim, vou levar</label>
+        </div>
+        <div id="acomp" class="acomp" hidden>
+          <p class="mono">&gt; nome de cada acompanhante (cônjuge, filhos...):</p>
+          <div id="acomp-lista"></div>
+          <button type="button" class="add mono" id="acomp-add">+ adicionar acompanhante</button>
         </div>
       </fieldset>
       <button class="btn primary big" type="submit" id="enviar"><span>git push --presença</span></button>

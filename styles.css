@@ -148,6 +148,17 @@ fieldset{border:0}
 .toggle label{padding:16px;text-align:center;border:1px solid #2a3355;border-radius:12px;cursor:pointer;font-weight:600;transition:.2s;background:#070b16}
 .toggle input:checked+label{background:var(--lime);color:var(--bg);border-color:var(--lime)}
 .toggle input:focus-visible+label{outline:2px solid var(--cyan)}
+.acomp{margin:14px 22px 0;display:grid;gap:10px}
+.acomp[hidden]{display:none}
+.acomp p{color:var(--lime);font-size:13px}
+#acomp-lista{display:grid;gap:8px}
+.acomp-row{display:flex;gap:8px}
+.acomp-row input{flex:1;padding:14px;font:600 16px "Space Grotesk",sans-serif;color:var(--ink);background:#070b16;border:1px solid #2a3355;border-radius:12px;outline:none}
+.acomp-row input:focus{border-color:var(--lime);box-shadow:0 0 0 4px #c6ff3d22}
+.acomp-row button{width:48px;border-radius:12px;border:1px solid #2a3355;background:#070b16;color:var(--mut);font-size:20px;cursor:pointer}
+.acomp-row button:hover{color:#ff6b6b;border-color:#ff6b6b}
+.add{padding:12px;border-radius:12px;border:1px dashed #c6ff3d88;background:transparent;color:var(--lime);font-size:14px;cursor:pointer}
+.add:hover{background:#c6ff3d14}
 .form .btn.big{margin:22px 22px 0;width:calc(100% - 44px)}
 .btn[disabled]{opacity:.6;pointer-events:none}
 .msg{min-height:22px;text-align:center;margin:14px 22px 0;font-size:14px}

@@ -126,29 +126,59 @@ function confete() {
 
 /* ---------- RSVP ---------- */
 const form = $("#form"), msg = $("#msg"), btn = $("#enviar");
+const acomp = $("#acomp"), acompLista = $("#acomp-lista");
+
+function addAcomp(focar = true) {
+  const n = acompLista.children.length + 1;
+  const row = document.createElement("div");
+  row.className = "acomp-row";
+  row.innerHTML = `<input name="acomp" maxlength="80" placeholder="Nome do acompanhante ${n}" aria-label="Nome do acompanhante ${n}" autocomplete="off"><button type="button" aria-label="Remover">×</button>`;
+  row.querySelector("button").onclick = () => {
+    row.remove();
+    if (!acompLista.children.length) { $("#ac-nao").checked = true; acomp.hidden = true; }
+  };
+  acompLista.appendChild(row);
+  if (focar) row.querySelector("input").focus();
+}
+$("#acomp-add").onclick = () => addAcomp();
+form.querySelectorAll('input[name="acompanhante"]').forEach((r) =>
+  r.addEventListener("change", () => {
+    const sim = $("#ac-sim").checked;
+    acomp.hidden = !sim;
+    if (sim && !acompLista.children.length) addAcomp();
+  })
+);
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const fd = new FormData(form);
   const nome = String(fd.get("nome") || "").trim();
-  if (nome.length < 2) { msg.className = "msg mono err"; msg.textContent = "✖ erro: digite seu nome"; $("#nome").focus(); return; }
+  const erro = (t, el) => { msg.className = "msg mono err"; msg.textContent = "✖ erro: " + t; el?.focus(); };
+  if (nome.length < 2) return erro("digite seu nome", $("#nome"));
+  const vaiLevar = fd.get("acompanhante") === "sim";
+  const acompanhantes = vaiLevar ? fd.getAll("acomp").map((x) => String(x).trim()).filter(Boolean) : [];
+  if (vaiLevar && !acompanhantes.length)
+    return erro("digite o nome de quem vai com você", acompLista.querySelector("input"));
   btn.disabled = true;
   msg.className = "msg mono"; msg.textContent = "enviando... ⏳";
   try {
     const r = await fetch("/api/rsvp", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nome, acompanhante: fd.get("acompanhante") === "sim", site: fd.get("site") }),
+      body: JSON.stringify({ nome, acompanhantes, site: fd.get("site") }),
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(data.erro || "falha");
     const primeiro = nome.split(" ")[0];
+    const extra = acompanhantes.length ? ` (+${acompanhantes.length})` : "";
     msg.className = "msg mono ok";
     msg.textContent = data.atualizado
-      ? `✔ resposta atualizada, ${primeiro}!`
-      : `✔ push aceito! te vejo lá, ${primeiro} 🍻`;
+      ? `✔ resposta atualizada, ${primeiro}${extra}!`
+      : `✔ push aceito! te vejo lá, ${primeiro}${extra} 🍻`;
     $("#speech").textContent = `valeu, ${primeiro}! 🍻`;
     confete();
     form.reset();
+    acompLista.innerHTML = ""; acomp.hidden = true;
   } catch (err) {
     msg.className = "msg mono err";
     msg.textContent = `✖ ${err.message === "falha" ? "não deu certo, tenta de novo" : err.message}`;

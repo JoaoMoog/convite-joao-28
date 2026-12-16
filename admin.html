@@ -24,12 +24,12 @@ async function carregar(senha) {
   document.getElementById("csv").hidden = false;
   document.getElementById("out").innerHTML = `
     <div class="stats"><div><b>${j.confirmados}</b>confirmados</div><div><b>${j.acompanhantes}</b>acompanhantes</div><div><b>${j.totalPessoas}</b>pessoas no total</div></div>
-    <table><tr><th>#</th><th>Nome</th><th>Acompanhante</th><th>Confirmou em</th></tr>
-    ${j.lista.map((x, i) => `<tr><td>${i + 1}</td><td>${x.nome.replace(/</g, "&lt;")}</td><td>${x.acompanhante ? "Sim (+1)" : "Não"}</td><td>${fmt(x.em)}</td></tr>`).join("")}</table>`;
+    <table><tr><th>#</th><th>Nome</th><th>Acompanhantes</th><th>Confirmou em</th></tr>
+    ${j.lista.map((x, i) => `<tr><td>${i + 1}</td><td>${x.nome.replace(/</g, "&lt;")}</td><td>${x.acompanhantes.length ? x.acompanhantes.map((a) => a.replace(/</g, "&lt;")).join(", ") + ` <small>(+${x.acompanhantes.length})</small>` : "—"}</td><td>${fmt(x.em)}</td></tr>`).join("")}</table>`;
 }
 document.getElementById("f").onsubmit = (e) => { e.preventDefault(); carregar(document.getElementById("s").value); };
 document.getElementById("csv").onclick = () => {
-  const rows = [["Nome", "Acompanhante", "Confirmou em"], ...dados.lista.map((x) => [x.nome, x.acompanhante ? "Sim" : "Não", fmt(x.em)])];
+  const rows = [["Nome", "Qtd. acompanhantes", "Acompanhantes", "Confirmou em"], ...dados.lista.map((x) => [x.nome, x.acompanhantes.length, x.acompanhantes.join(", "), fmt(x.em)])];
   const csv = "﻿" + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "lista-presenca.csv"; a.click();
 };
