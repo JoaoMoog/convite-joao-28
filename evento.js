@@ -16,8 +16,8 @@ export const EVENTO = {
   bairroCidade: "Barra da Tijuca • Rio de Janeiro",
   // Texto usado para buscar no mapa (Google Maps / Waze / Apple Maps)
   buscaMapa: "Clube dos Bombeiros, Av. Prefeito Dulcídio Cardoso, 406, Barra da Tijuca, Rio de Janeiro - RJ",
-  prazoRsvp: "2026-12-31T23:59:59-03:00",
-  prazoRsvpTexto: "31/12/2026",
+  prazoRsvp: "2027-01-10T23:59:59-03:00",
+  prazoRsvpTexto: "10 de janeiro",
   descricao:
     "Consultei a inteligência artificial e ela recomendou um churrasco com os amigos! Churrasco, futebol e muita cerveja.",
 };

@@ -46,7 +46,9 @@ section{padding:64px 0}
 #typed{padding:16px 18px;min-height:150px;font-size:14px;color:#b9c8ea;white-space:pre-wrap}
 #typed .ok{color:var(--lime)} #typed .warn{color:var(--amber)} #typed .cur{display:inline-block;width:8px;height:16px;background:var(--lime);vertical-align:-3px;animation:blink 1s steps(2) infinite}
 
-.countdown{display:flex;justify-content:center;gap:12px;margin:28px 0 8px}
+.when{margin:30px auto 0;display:inline-block;padding:10px 20px;border-radius:99px;border:1px solid #c6ff3d55;background:#c6ff3d12;font-size:clamp(16px,2.2vw,20px);font-weight:600}
+.when b{color:var(--lime)}
+.countdown{display:flex;justify-content:center;gap:12px;margin:16px 0 8px}
 .countdown div{width:88px;padding:12px 0;border:1px solid var(--line);border-radius:14px;background:#0d1220b3}
 .countdown b{display:block;font:700 34px Unbounded,sans-serif;color:var(--ink)}
 .countdown small{font:11px "JetBrains Mono",monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
@@ -89,6 +91,7 @@ section{padding:64px 0}
 .leg-r{animation-direction:alternate-reverse}
 @keyframes step{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
 .arm-l{transform-box:fill-box;transform-origin:top center;animation:step .5s ease-in-out infinite alternate-reverse}
+.flame{transform-box:fill-box;transform-origin:bottom;animation:flick .35s ease-in-out infinite alternate}
 .arm-beer{transform-box:fill-box;transform-origin:10% 0;animation:cheers 4s ease-in-out infinite}
 @keyframes cheers{0%,70%,100%{transform:rotate(0)}78%,90%{transform:rotate(-35deg)}}
 .eyes{animation:eyes 4s infinite;transform-box:fill-box;transform-origin:center}

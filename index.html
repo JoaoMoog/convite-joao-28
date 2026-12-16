@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Landing page animada de convite de aniversário com tema de tecnologia e IA. Um robozinho anda por um campo de futebol com cerveja na mão, ao lado de uma churrasqueira. Tem contagem regressiva, mapa do local, botões para salvar na agenda e formulário de confirmação de presença.">
 <meta name="description" content="Convite: aniversário de 28 anos do MOOG. Sábado, 30/01/2027, 13h. Confirme sua presença!">
 <meta property="og:title" content="MOOG v28.0 — você foi convidado 🍺⚽🔥">
-<meta property="og:description" content="Sábado, 30/01/2027 • 13h • Clube dos Bombeiros, Barra da Tijuca. Confirme até 31/12.">
+<meta property="og:description" content="Sábado, 30/01/2027 • 13h • Clube dos Bombeiros, Barra da Tijuca. Confirme presença até 10 de janeiro.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://convite-joao-28.vercel.app/">
 <meta property="og:image" content="https://convite-joao-28.vercel.app/og.jpg">
@@ -45,6 +45,7 @@
       <pre id="typed" class="mono"></pre>
     </div>
 
+    <p class="when">🎉 Sábado, <b>30 de janeiro de 2027</b> • 13h</p>
     <div class="countdown" id="countdown" aria-label="contagem regressiva">
       <div><b id="cd-d">--</b><small>dias</small></div>
       <div><b id="cd-h">--</b><small>horas</small></div>
@@ -110,7 +111,14 @@
             <circle class="bubble" cx="7" cy="18" r="1.6" fill="#fff8"/><circle class="bubble b2" cx="13" cy="20" r="1.2" fill="#fff8"/>
           </g>
         </g>
-        <rect class="arm-l" x="24" y="80" width="10" height="34" rx="5" fill="#e9f1ff"/>
+        <rect x="24" y="80" width="10" height="34" rx="5" fill="#e9f1ff"/>
+        <g class="cake" transform="translate(-8 90) scale(1.4)">
+          <rect x="-4" y="24" width="36" height="4" rx="2" fill="#e9f1ff"/>
+          <rect x="0" y="10" width="28" height="14" rx="3" fill="#ff8fb1"/>
+          <path d="M0 14 q3.5 5 7 0 q3.5 5 7 0 q3.5 5 7 0 q3.5 5 7 0 v-4 h-28z" fill="#fff"/>
+          <rect x="12" y="1" width="4" height="9" rx="1" fill="#4de2ff"/>
+          <ellipse class="flame" cx="14" cy="-3" rx="3" ry="5" fill="#ffb23f"/>
+        </g>
         <!-- pernas -->
         <g class="leg leg-l"><rect x="40" y="118" width="13" height="36" rx="6" fill="#9fb3d9"/><rect x="36" y="148" width="22" height="10" rx="5" fill="#0b1020"/></g>
         <g class="leg leg-r"><rect x="67" y="118" width="13" height="36" rx="6" fill="#9fb3d9"/><rect x="63" y="148" width="22" height="10" rx="5" fill="#0b1020"/></g>
@@ -184,7 +192,7 @@
   <!-- RSVP -->
   <section class="rsvp" id="rsvp">
     <h2 class="sec-title">Confirme sua presença</h2>
-    <p class="deadline">⏳ Confirme até <b id="ev-prazo"></b> — o buffet precisa do número exato de convidados.</p>
+    <p class="deadline">🎉 A festa é no <b>sábado, 30 de janeiro de 2027, às 13h</b>.<br>⏳ Confirme sua presença até <b id="ev-prazo"></b>, porque o buffet precisa do número exato de convidados.</p>
     <form id="form" class="term form" autocomplete="on" novalidate>
       <div class="term-bar"><span></span><span></span><span></span><em>confirmação</em></div>
       <label for="nome">Seu nome completo</label>
