@@ -1,4 +1,4 @@
-# Convite JOÃO v28.0
+# Convite MOOG v28.0
 
 Landing page do aniversário de 28 anos. Deploy automático na Vercel a cada push em `main` (GitHub Actions). Segredos necessários: `VERCEL_TOKEN` e `ADMIN_SENHA`.
 

@@ -24,12 +24,12 @@ export default function handler(req, res) {
     "BEGIN:VALARM",
     "TRIGGER:-P1D",
     "ACTION:DISPLAY",
-    "DESCRIPTION:Amanhã tem churrasco do João!",
+    "DESCRIPTION:Amanhã tem churrasco do MOOG!",
     "END:VALARM",
     "END:VEVENT",
     "END:VCALENDAR",
   ];
   res.setHeader("Content-Type", "text/calendar; charset=utf-8");
-  res.setHeader("Content-Disposition", 'inline; filename="aniversario-joao.ics"');
+  res.setHeader("Content-Disposition", 'inline; filename="aniversario-moog.ics"');
   res.status(200).send(linhas.join("\r\n"));
 }

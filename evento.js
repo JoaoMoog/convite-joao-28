@@ -3,9 +3,9 @@
 //  (página, mapa, contagem regressiva e arquivo de agenda)
 // ============================================================
 export const EVENTO = {
-  aniversariante: "João",
+  aniversariante: "MOOG",
   idade: 28,
-  titulo: "Aniversário de 28 anos do João",
+  titulo: "Aniversário de 28 anos do MOOG",
   // Horário de Brasília (-03:00). Formato ISO.
   inicio: "2027-01-30T13:00:00-03:00",
   fim: "2027-01-30T21:00:00-03:00",
