@@ -15,7 +15,7 @@ a{color:inherit}
   background:#07090fcc;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font:13px "JetBrains Mono",monospace}
 .dot{width:11px;height:11px;border-radius:50%}.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
 .path{margin-left:10px;color:var(--mut)} .path b{color:var(--lime);font-weight:400;margin-left:6px;padding:1px 8px;border:1px solid #c6ff3d55;border-radius:99px}
-.topcta{margin-left:auto;text-decoration:none;color:var(--bg);background:var(--lime);padding:6px 12px;border-radius:8px;font-weight:700}
+.topcta{margin-left:auto;text-decoration:none;color:var(--bg);background:var(--lime);padding:6px 12px;border-radius:8px;font:700 14px "Space Grotesk",sans-serif}
 
 main{max-width:1120px;margin:0 auto;padding:0 20px}
 section{padding:64px 0}
@@ -56,7 +56,7 @@ section{padding:64px 0}
 .btn:hover{transform:translateY(-2px)}
 .btn.primary{background:var(--lime);color:#07090f;box-shadow:0 10px 30px -8px #c6ff3d88}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid #2f3a60}
-.btn.big{width:100%;padding:18px;font:700 17px "JetBrains Mono",monospace}
+.btn.big{width:100%;padding:18px;font-size:18px}
 
 /* scene */
 .scene{position:relative;height:340px;margin:10px -20px 0;overflow:hidden;padding:0}
@@ -115,7 +115,9 @@ section{padding:64px 0}
 .c-ball .emoji{animation-delay:.5s}.c-beer .emoji{animation-delay:1s}
 @keyframes float{50%{transform:translateY(-8px) rotate(6deg)}}
 .card h3{font:700 24px Unbounded,sans-serif;margin:10px 0 12px}
-.card ul{list-style:none;font-size:13.5px;color:#b9c8ea;display:grid;gap:8px}
+.card ul{list-style:none;font-size:16px;color:#c9d5ef;display:grid;gap:8px}
+.card li::before{content:"✓ ";color:var(--lime);font-weight:700}
+.c-fire li::before{color:var(--fire)}.c-beer li::before{color:var(--amber)}
 .card i{font-style:normal;color:var(--lime)} .c-fire i{color:var(--fire)} .c-beer i{color:var(--amber)}
 
 .where-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:22px}
@@ -138,7 +140,7 @@ section{padding:64px 0}
 .deadline{text-align:center;color:#c9d5ef;margin:-12px 0 24px}
 .deadline b{color:var(--amber)}
 .form{padding-bottom:22px}
-.form>label,.form legend{display:block;padding:18px 22px 8px;color:var(--lime);font-size:14px}
+.form>label,.form legend{display:block;padding:18px 22px 8px;color:var(--lime);font-size:16px;font-weight:600}
 .form input[name=nome]{display:block;width:calc(100% - 44px);margin:0 22px;padding:16px;font:600 18px "Space Grotesk",sans-serif;color:var(--ink);background:#070b16;border:1px solid #2a3355;border-radius:12px;outline:none}
 .form input[name=nome]:focus{border-color:var(--lime);box-shadow:0 0 0 4px #c6ff3d22}
 .hp{position:absolute;left:-9999px}
@@ -150,18 +152,18 @@ fieldset{border:0}
 .toggle input:focus-visible+label{outline:2px solid var(--cyan)}
 .acomp{margin:14px 22px 0;display:grid;gap:10px}
 .acomp[hidden]{display:none}
-.acomp p{color:var(--lime);font-size:13px}
+.acomp p{color:var(--lime);font-size:15px;font-weight:600}
 #acomp-lista{display:grid;gap:8px}
 .acomp-row{display:flex;gap:8px}
 .acomp-row input{flex:1;padding:14px;font:600 16px "Space Grotesk",sans-serif;color:var(--ink);background:#070b16;border:1px solid #2a3355;border-radius:12px;outline:none}
 .acomp-row input:focus{border-color:var(--lime);box-shadow:0 0 0 4px #c6ff3d22}
 .acomp-row button{width:48px;border-radius:12px;border:1px solid #2a3355;background:#070b16;color:var(--mut);font-size:20px;cursor:pointer}
 .acomp-row button:hover{color:#ff6b6b;border-color:#ff6b6b}
-.add{padding:12px;border-radius:12px;border:1px dashed #c6ff3d88;background:transparent;color:var(--lime);font-size:14px;cursor:pointer}
+.add{padding:12px;font-family:inherit;border-radius:12px;border:1px dashed #c6ff3d88;background:transparent;color:var(--lime);font-size:14px;cursor:pointer}
 .add:hover{background:#c6ff3d14}
 .form .btn.big{margin:22px 22px 0;width:calc(100% - 44px)}
 .btn[disabled]{opacity:.6;pointer-events:none}
-.msg{min-height:22px;text-align:center;margin:14px 22px 0;font-size:14px}
+.msg{min-height:22px;text-align:center;margin:14px 22px 0;font-size:16px;font-weight:600}
 .msg.ok{color:var(--lime)} .msg.err{color:#ff6b6b}
 
 footer{text-align:center;color:var(--mut);font-size:12px;padding:30px 20px 50px}

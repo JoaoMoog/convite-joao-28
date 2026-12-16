@@ -27,7 +27,7 @@
 <header class="topbar">
   <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
   <span class="path">~/festas/moog-v28 <b>main</b></span>
-  <a class="topcta" href="#rsvp">confirmar_presença()</a>
+  <a class="topcta" href="#rsvp">Confirmar presença</a>
 </header>
 
 <main>
@@ -125,33 +125,33 @@
 
   <!-- PATCH NOTES -->
   <section class="notes">
-    <h2 class="sec-title"><span class="mono">$ cat</span> CHANGELOG.md</h2>
+    <h2 class="sec-title">O que vai ter</h2>
     <div class="cards">
       <article class="card c-fire">
         <div class="emoji">🔥</div>
         <h3>Churrasco</h3>
-        <ul class="mono">
-          <li><i>feat:</i> buffet de churrasco completo</li>
-          <li><i>perf:</i> carne saindo direto da brasa</li>
-          <li><i>fix:</i> ninguém sai com fome</li>
+        <ul>
+          <li>buffet de churrasco completo</li>
+          <li>carne saindo direto da brasa</li>
+          <li>ninguém sai com fome</li>
         </ul>
       </article>
       <article class="card c-ball">
         <div class="emoji">⚽</div>
         <h3>Futebol</h3>
-        <ul class="mono">
-          <li><i>feat:</i> campo liberado</li>
-          <li><i>chore:</i> traga chuteira (ou não)</li>
-          <li><i>known issue:</i> o aniversariante vai querer ser o craque</li>
+        <ul>
+          <li>campo liberado</li>
+          <li>traga chuteira (ou não)</li>
+          <li>o aniversariante vai querer ser o craque</li>
         </ul>
       </article>
       <article class="card c-beer">
         <div class="emoji">🍺</div>
         <h3>Cerveja</h3>
-        <ul class="mono">
-          <li><i>feat:</i> cerveja pra caramba</li>
-          <li><i>infra:</i> sempre gelada (SLA 99,9%)</li>
-          <li><i>fix:</i> copo vazio não é mais suportado</li>
+        <ul>
+          <li>cerveja pra caramba</li>
+          <li>sempre gelada</li>
+          <li>copo vazio não é permitido</li>
         </ul>
       </article>
     </div>
@@ -159,7 +159,7 @@
 
   <!-- LOCAL -->
   <section class="where" id="local">
-    <h2 class="sec-title"><span class="mono">$ deploy</span> --quando --onde</h2>
+    <h2 class="sec-title">Quando e onde</h2>
     <div class="where-grid">
       <div class="info">
         <div class="row"><span class="ico">📅</span><div><small class="mono">DATA</small><b id="ev-data"></b></div></div>
@@ -184,27 +184,27 @@
 
   <!-- RSVP -->
   <section class="rsvp" id="rsvp">
-    <h2 class="sec-title"><span class="mono">$ git commit</span> -m "eu vou"</h2>
+    <h2 class="sec-title">Confirme sua presença</h2>
     <p class="deadline">⏳ Confirme até <b id="ev-prazo"></b> — o buffet precisa do número exato de convidados.</p>
     <form id="form" class="term form" autocomplete="on" novalidate>
-      <div class="term-bar"><span></span><span></span><span></span><em>presenca.sh</em></div>
-      <label class="mono" for="nome">&gt; seu nome:</label>
+      <div class="term-bar"><span></span><span></span><span></span><em>confirmação</em></div>
+      <label for="nome">Seu nome completo</label>
       <input id="nome" name="nome" required minlength="2" maxlength="80" placeholder="ex: Maria Silva" autocomplete="name">
       <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset>
-        <legend class="mono">&gt; vai levar acompanhante?</legend>
+        <legend>Vai levar acompanhante?</legend>
         <div class="toggle">
           <input type="radio" id="ac-nao" name="acompanhante" value="nao" checked><label for="ac-nao">Não, vou solo</label>
           <input type="radio" id="ac-sim" name="acompanhante" value="sim"><label for="ac-sim">Sim, vou levar</label>
         </div>
         <div id="acomp" class="acomp" hidden>
-          <p class="mono">&gt; nome de cada acompanhante (cônjuge, filhos...):</p>
+          <p>Nome de cada acompanhante (cônjuge, filhos...)</p>
           <div id="acomp-lista"></div>
-          <button type="button" class="add mono" id="acomp-add">+ adicionar acompanhante</button>
+          <button type="button" class="add" id="acomp-add">+ Adicionar outro acompanhante</button>
         </div>
       </fieldset>
-      <button class="btn primary big" type="submit" id="enviar"><span>git push --presença</span></button>
-      <p class="msg mono" id="msg" role="status" aria-live="polite"></p>
+      <button class="btn primary big" type="submit" id="enviar"><span>Confirmar presença</span></button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
     </form>
   </section>
 </main>

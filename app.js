@@ -153,14 +153,14 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const fd = new FormData(form);
   const nome = String(fd.get("nome") || "").trim();
-  const erro = (t, el) => { msg.className = "msg mono err"; msg.textContent = "✖ erro: " + t; el?.focus(); };
-  if (nome.length < 2) return erro("digite seu nome", $("#nome"));
+  const erro = (t, el) => { msg.className = "msg err"; msg.textContent = "⚠️ " + t; el?.focus(); };
+  if (nome.length < 2) return erro("Digite seu nome", $("#nome"));
   const vaiLevar = fd.get("acompanhante") === "sim";
   const acompanhantes = vaiLevar ? fd.getAll("acomp").map((x) => String(x).trim()).filter(Boolean) : [];
   if (vaiLevar && !acompanhantes.length)
-    return erro("digite o nome de quem vai com você", acompLista.querySelector("input"));
+    return erro("Digite o nome de quem vai com você", acompLista.querySelector("input"));
   btn.disabled = true;
-  msg.className = "msg mono"; msg.textContent = "enviando... ⏳";
+  msg.className = "msg"; msg.textContent = "Enviando... ⏳";
   try {
     const r = await fetch("/api/rsvp", {
       method: "POST",
@@ -171,17 +171,17 @@ form.addEventListener("submit", async (e) => {
     if (!r.ok) throw new Error(data.erro || "falha");
     const primeiro = nome.split(" ")[0];
     const extra = acompanhantes.length ? ` (+${acompanhantes.length})` : "";
-    msg.className = "msg mono ok";
+    msg.className = "msg ok";
     msg.textContent = data.atualizado
-      ? `✔ resposta atualizada, ${primeiro}${extra}!`
-      : `✔ push aceito! te vejo lá, ${primeiro}${extra} 🍻`;
+      ? `✅ Resposta atualizada, ${primeiro}${extra}!`
+      : `✅ Presença confirmada! Te vejo lá, ${primeiro}${extra} 🍻`;
     $("#speech").textContent = `valeu, ${primeiro}! 🍻`;
     confete();
     form.reset();
     acompLista.innerHTML = ""; acomp.hidden = true;
   } catch (err) {
-    msg.className = "msg mono err";
-    msg.textContent = `✖ ${err.message === "falha" ? "não deu certo, tenta de novo" : err.message}`;
+    msg.className = "msg err";
+    msg.textContent = `⚠️ ${err.message === "falha" ? "Não deu certo, tente de novo" : err.message}`;
   } finally {
     btn.disabled = false;
   }
