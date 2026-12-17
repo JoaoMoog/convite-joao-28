@@ -1,0 +1,21 @@
+name: Zerar confirmações
+on:
+  push:
+    branches: [main]
+    paths: [".github/zerar-rsvps"]
+jobs:
+  zerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i && npm i -g vercel@69.2.0
+      - env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          vercel link --yes --project convite-joao-28 --token "$VERCEL_TOKEN" > /dev/null
+          vercel env pull .env.prod --environment production --yes --token "$VERCEL_TOKEN" > /dev/null
+          export BLOB_READ_WRITE_TOKEN=$(grep '^BLOB_READ_WRITE_TOKEN=' .env.prod | cut -d= -f2- | tr -d '"')
+          rm -f .env.prod
+          node scripts/rsvps.mjs | tee -a "$GITHUB_STEP_SUMMARY"
