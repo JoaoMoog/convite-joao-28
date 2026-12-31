@@ -8,11 +8,23 @@ button{background:#c6ff3d;color:#07090f;font-weight:700;border:0;cursor:pointer}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stats div{background:#0d1220;border:1px solid #1d2540;border-radius:14px;padding:16px;text-align:center}
 .stats b{display:block;font-size:36px;color:#c6ff3d}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #1d2540;text-align:left}
 th{color:#8a97b3;font-weight:500;font-size:13px}.err{color:#ff6b6b}
+.excluir{background:none;border:1px solid #5a2a3a;color:#ff8f8f;font-weight:500;padding:8px 12px}
+button:disabled{opacity:.5;cursor:default}
+dialog{background:#0d1220;color:inherit;border:1px solid #2a3355;border-radius:14px;padding:24px;max-width:min(380px,calc(100vw - 40px));box-sizing:border-box}
+dialog::backdrop{background:#000a}dialog h2{font-size:19px;margin:0 0 8px;overflow-wrap:anywhere}dialog p{margin:0 0 20px;color:#b3bfd8;overflow-wrap:anywhere}
+.acoes{display:flex;gap:10px;justify-content:flex-end}.acoes button{background:#1d2540;color:inherit}.acoes #sim{background:#ff6b6b;color:#07090f}
+td{overflow-wrap:anywhere}
+@media(max-width:560px){.stats{gap:8px}.stats div{padding:12px 4px;font-size:13px}.stats b{font-size:28px}
+tr:first-child{display:none}tr{display:grid;grid-template-columns:28px 1fr auto;align-items:center;border-bottom:1px solid #1d2540;padding:10px 0}
+td{border:0;padding:2px 4px}td:nth-child(2){font-weight:600}td:nth-child(3),td:nth-child(4){grid-column:2;color:#8a97b3;font-size:14px}
+td:nth-child(5){grid-column:3;grid-row:1/4}}
 </style></head><body>
 <h1>🍺 Lista de presença — MOOG v28</h1>
 <form id="f"><input id="s" type="password" placeholder="senha" autocomplete="current-password"> <button>Entrar</button> <button type="button" id="csv" hidden>Baixar CSV</button></form>
 <p id="e" class="err"></p>
 <div id="out"></div>
+<dialog id="d" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><p id="de" class="err" role="alert" hidden></p>
+<div class="acoes"><button type="button" id="nao" autofocus>Cancelar</button><button type="button" id="sim">Excluir</button></div></dialog>
 <script>
 let dados;
 const fmt = (d) => new Date(d).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
@@ -22,11 +34,44 @@ async function carregar(senha) {
   if (!r.ok) { document.getElementById("e").textContent = j.erro; return; }
   sessionStorage.setItem("senha", senha); dados = j; document.getElementById("e").textContent = "";
   document.getElementById("csv").hidden = false;
-  document.getElementById("out").innerHTML = `
-    <div class="stats"><div><b>${j.confirmados}</b>confirmados</div><div><b>${j.acompanhantes}</b>acompanhantes</div><div><b>${j.totalPessoas}</b>pessoas no total</div></div>
-    <table><tr><th>#</th><th>Nome</th><th>Acompanhantes</th><th>Confirmou em</th></tr>
-    ${j.lista.map((x, i) => `<tr><td>${i + 1}</td><td>${x.nome.replace(/</g, "&lt;")}</td><td>${x.acompanhantes.length ? x.acompanhantes.map((a) => a.replace(/</g, "&lt;")).join(", ") + ` <small>(+${x.acompanhantes.length})</small>` : "—"}</td><td>${fmt(x.em)}</td></tr>`).join("")}</table>`;
+  mostrar();
 }
+function mostrar() {
+  const { lista } = dados, acompanhantes = lista.reduce((t, x) => t + x.acompanhantes.length, 0);
+  document.getElementById("out").innerHTML = `
+    <div class="stats"><div><b>${lista.length}</b>confirmados</div><div><b>${acompanhantes}</b>acompanhantes</div><div><b>${lista.length + acompanhantes}</b>pessoas no total</div></div>
+    <table><tr><th>#</th><th>Nome</th><th>Acompanhantes</th><th>Confirmou em</th><th></th></tr>
+    ${lista.map((x, i) => `<tr><td>${i + 1}</td><td>${x.nome.replace(/</g, "&lt;")}</td><td>${x.acompanhantes.length ? x.acompanhantes.map((a) => a.replace(/</g, "&lt;")).join(", ") + ` <small>(+${x.acompanhantes.length})</small>` : "—"}</td><td>${fmt(x.em)}</td><td><button type="button" class="excluir" data-i="${i}">Excluir</button></td></tr>`).join("")}</table>`;
+  document.querySelectorAll(".excluir").forEach((b) => {
+    const x = lista[b.dataset.i];
+    b.setAttribute("aria-label", `Excluir ${x.nome}`);
+    b.onclick = () => perguntar(x);
+  });
+}
+// Exclusão: sempre pergunta antes, porque não dá para desfazer
+const $ = (id) => document.getElementById(id);
+let alvo;
+function perguntar(x) {
+  alvo = x;
+  $("dt").textContent = `Excluir ${x.nome}?`;
+  $("dp").textContent = `Confirmou em ${fmt(x.em)}. ` + (x.acompanhantes.length ? `Também sai da lista: ${x.acompanhantes.join(", ")}. ` : "") + "Não dá para desfazer.";
+  $("de").hidden = true;
+  $("d").showModal();
+}
+$("nao").onclick = () => $("d").close();
+$("sim").onclick = async () => {
+  const x = alvo;
+  $("sim").disabled = true;
+  try {
+    const r = await fetch(`/api/lista?id=${encodeURIComponent(x.id)}`, { method: "DELETE", headers: { "x-senha": sessionStorage.getItem("senha") } });
+    if (!r.ok) throw new Error((await r.json()).erro);
+    dados.lista = dados.lista.filter((y) => y !== x);
+    mostrar();
+    $("d").close();
+  } catch {
+    $("de").textContent = "Não consegui excluir. Tente de novo."; $("de").hidden = false;
+  } finally { $("sim").disabled = false; }
+};
 document.getElementById("f").onsubmit = (e) => { e.preventDefault(); carregar(document.getElementById("s").value); };
 document.getElementById("csv").onclick = () => {
   const rows = [["Nome", "Qtd. acompanhantes", "Acompanhantes", "Confirmou em"], ...dados.lista.map((x) => [x.nome, x.acompanhantes.length, x.acompanhantes.join(", "), fmt(x.em)])];

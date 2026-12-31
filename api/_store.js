@@ -1,6 +1,6 @@
 // Armazenamento das confirmações no Vercel Blob (privado).
 // Cada pessoa vira um arquivo rsvps/<nome-normalizado>.json
-import { put, list, get } from "@vercel/blob";
+import { put, list, get, del } from "@vercel/blob";
 
 export const chave = (nome) =>
   nome.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
@@ -21,6 +21,10 @@ export async function salvar(k, registro) {
   });
 }
 
+export async function excluir(k) {
+  await del(`rsvps/${k}.json`);
+}
+
 export async function todos() {
   const paths = [];
   let cursor;
@@ -32,7 +36,9 @@ export async function todos() {
   const itens = await Promise.all(
     paths.map(async (p) => {
       const f = await get(p, { access: "private" });
-      return f ? JSON.parse(await new Response(f.stream).text()) : null;
+      if (!f) return null;
+      const registro = JSON.parse(await new Response(f.stream).text());
+      return { ...registro, id: p.slice("rsvps/".length, -".json".length) };
     })
   );
   return itens.filter(Boolean);
